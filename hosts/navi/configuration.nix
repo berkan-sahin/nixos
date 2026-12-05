@@ -27,7 +27,14 @@
   # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
   # Enable networking
-  networking.networkmanager.enable = true;
+  networking.networkmanager = {
+    enable = true;
+    plugins = with pkgs; [
+        networkmanager-openvpn
+        ];
+  };
+  #services.openvpn.enable = true;
+
 
   # Set your time zone.
   time.timeZone = "Europe/Istanbul";

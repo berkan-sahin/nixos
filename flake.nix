@@ -36,6 +36,8 @@
 				./software/editors.nix # VSCode, emacs, nvim etc.
 				./software/productivity.nix # email, slack, zoom etc.
 				./software/slop.nix # ai slop
+                ./software/media.nix # multimedia
+				./software/zsh.nix # zsh + extensions
 			];
 		};
 		usagi = nixpkgs.lib.nixosSystem { # """homeserver"""
