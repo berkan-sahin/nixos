@@ -47,6 +47,26 @@
 				# host-specific
 				./hosts/usagi/configuration.nix
 				./hosts/usagi/hardware-configuration.nix
+				./hosts/usagi/nvidia.nix
+				./hosts/usagi/ironwolf.nix
+				./hosts/usagi/users.nix
+
+				# users
+				./users/bsahin.nix
+
+				# services
+				./srv/tailscale.nix
+				./srv/ssh.nix
+				./srv/syncthing.nix
+				./srv/samba.nix
+				./srv/docker.nix
+				./srv/immich.nix
+				./srv/jellyfin.nix
+
+				# software
+				./software/zsh.nix
+				./software/cli-tools.nix
+				./software/slop.nix # ai slop
 			];
 		};
 	};
