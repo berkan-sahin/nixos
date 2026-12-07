@@ -10,7 +10,7 @@
 
     settings = {
       main = {
-        font = "IosevkaTermSlab Nerd Font Mono:size=12";
+        font = "IosevkaTermSlab Nerd Font Mono:weight=medium:size=12";
       };
 
       # Catppuccin Macchiato (same values as kitty's current-theme.conf)
