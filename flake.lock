@@ -3,11 +3,11 @@
     "dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1796653669,
-        "narHash": "sha256-k890762klIABo0RU4WrjHEN6p88/xdKt/I223s+gqOs=",
+        "lastModified": 1796655350,
+        "narHash": "sha256-jXGSMwyaGcEa5xHRcqmwRQQ9LlpWtO7fTLk5wdzHodM=",
         "owner": "berkan-sahin",
         "repo": "dotfiles",
-        "rev": "20812552cfbc6b0942248888da0d9cc13a91461c",
+        "rev": "e0a37234f6953096570a25bb6a3ee49f264386e2",
         "type": "github"
       },
       "original": {
