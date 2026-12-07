@@ -40,7 +40,25 @@
     "root": {
       "inputs": {
         "nixpkgs": "nixpkgs",
+        "vrgb": "vrgb",
         "zen-browser": "zen-browser"
+      }
+    },
+    "vrgb": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794930101,
+        "narHash": "sha256-CA8RLoXiBaFTCHqbIr9ugn3PkQse5n1NCMGgBSn9w3o=",
+        "owner": "vrgb-dev",
+        "repo": "vrgb",
+        "rev": "b1c4f62fdfe64f4973a23557a83ee698c7e278f9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "vrgb-dev",
+        "ref": "v1.1.0",
+        "repo": "vrgb",
+        "type": "github"
       }
     },
     "zen-browser": {

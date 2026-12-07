@@ -3,6 +3,10 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    vrgb = {
+      url = "github:vrgb-dev/vrgb/v1.1.0";
+      flake = false;
+    };
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -27,6 +31,7 @@
           ./hosts/navi/battery-limit.nix
           ./hosts/navi/bluetooth.nix
           ./hosts/navi/howdy.nix
+          ./hosts/navi/vrgb.nix
 
           # shared base
           ./common/base.nix
