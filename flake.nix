@@ -1,74 +1,96 @@
 {
-   description = "Configuration flake for my NixOS machines";
+  description = "Configuration flake for my NixOS machines";
 
-   inputs = {
-   	nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-        zen-browser = {
-      	  url = "github:0xc000022070/zen-browser-flake";
-          inputs.nixpkgs.follows = "nixpkgs";
-	};
-   };
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    zen-browser = {
+      url = "github:0xc000022070/zen-browser-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
 
-   outputs = inputs@{self, nixpkgs, zen-browser}: {
-	nixosConfigurations = {
-		navi = nixpkgs.lib.nixosSystem { # main machine, laptop
-			system = "x86_64-linux";
-			specialArgs = { inherit inputs; };
-			modules = [
-				# host-specific
-				./hosts/navi/configuration.nix
-				./hosts/navi/hardware-configuration.nix
-				./hosts/navi/battery-limit.nix
-				./hosts/navi/bluetooth.nix
-				./hosts/navi/howdy.nix
+  outputs = inputs@{ self, nixpkgs, ... }:
+    let
+      mkHost = modules: nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit inputs; };
+        inherit modules;
+      };
+    in
+    {
+      nixosConfigurations = {
+        # main machine, laptop
+        navi = mkHost [
+          # host-specific (hardware only)
+          ./hosts/navi/default.nix
+          ./hosts/navi/hardware-configuration.nix
+          ./hosts/navi/battery-limit.nix
+          ./hosts/navi/bluetooth.nix
+          ./hosts/navi/howdy.nix
 
-				# users
-				./users/bsahin.nix
+          # shared base
+          ./common/base.nix
+          ./common/locale.nix
+          ./misc/nerd-fonts.nix
 
-				# services
-				./srv/tailscale.nix
+          # users
+          ./users/bsahin.nix
 
-				# fonts
-				./misc/nerd-fonts.nix
+          # desktop environment
+          ./desktop/plasma.nix
 
-				# software
-				./software/zen-browser.nix # browser
-				./software/editors.nix # VSCode, emacs, nvim etc.
-				./software/productivity.nix # email, slack, zoom etc.
-				./software/slop.nix # ai slop
-                ./software/media.nix # multimedia
-				./software/zsh.nix # zsh + extensions
-			];
-		};
-		usagi = nixpkgs.lib.nixosSystem { # """homeserver"""
-			system = "x86_64-linux";
-			specialArgs = { inherit inputs; };
-			modules = [
-				# host-specific
-				./hosts/usagi/configuration.nix
-				./hosts/usagi/hardware-configuration.nix
-				./hosts/usagi/nvidia.nix
-				./hosts/usagi/ironwolf.nix
-				./hosts/usagi/users.nix
+          # services
+          ./srv/tailscale.nix
+          ./srv/ssh.nix
+          ./srv/syncthing.nix
 
-				# users
-				./users/bsahin.nix
+          # software
+          ./software/audio.nix
+          ./software/cli-tools.nix
+          ./software/editors.nix # VSCode, emacs
+          ./software/flatpak.nix
+          ./software/gaming.nix # steam
+          ./software/gparted.nix
+          ./software/latex.nix
+          ./software/media.nix # multimedia
+          ./software/printing.nix
+          ./software/productivity.nix # email, slack, zoom etc.
+          ./software/slop.nix # ai slop
+          ./software/terminals.nix
+          ./software/zen-browser.nix # browser
+          ./software/zsh.nix # zsh + extensions
+        ];
 
-				# services
-				./srv/tailscale.nix
-				./srv/ssh.nix
-				./srv/syncthing.nix
-				./srv/samba.nix
-				./srv/docker.nix
-				./srv/immich.nix
-				./srv/jellyfin.nix
+        # """homeserver"""
+        usagi = mkHost [
+          # host-specific (hardware only)
+          ./hosts/usagi/default.nix
+          ./hosts/usagi/hardware-configuration.nix
+          ./hosts/usagi/nvidia.nix
+          ./hosts/usagi/ironwolf.nix
+          ./hosts/usagi/users.nix
 
-				# software
-				./software/zsh.nix
-				./software/cli-tools.nix
-				./software/slop.nix # ai slop
-			];
-		};
-	};
-   };
+          # shared base
+          ./common/base.nix
+          ./common/locale.nix
+
+          # users
+          ./users/bsahin.nix
+
+          # services
+          ./srv/tailscale.nix
+          ./srv/ssh.nix
+          ./srv/syncthing.nix
+          ./srv/samba.nix
+          ./srv/docker.nix
+          ./srv/immich.nix
+          ./srv/jellyfin.nix
+
+          # software
+          ./software/cli-tools.nix
+          ./software/slop.nix # ai slop
+          ./software/zsh.nix
+        ];
+      };
+    };
 }

@@ -3,7 +3,7 @@
 
 {
   environment.systemPackages = with pkgs; [
-    wget curl
+    vim wget curl
     neovim
     tmux
     rclone rsync
