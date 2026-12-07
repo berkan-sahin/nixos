@@ -82,6 +82,9 @@
           ./terminals/foot.nix
           ./software/zen-browser.nix # browser
           ./software/zsh.nix # zsh + extensions
+
+          # toolchains
+          ./toolchains/rust.nix
         ];
 
         # """homeserver"""
