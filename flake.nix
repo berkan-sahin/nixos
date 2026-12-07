@@ -7,6 +7,10 @@
       url = "github:vrgb-dev/vrgb/v1.1.0";
       flake = false;
     };
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -36,6 +40,7 @@
           # shared base
           ./common/base.nix
           ./common/locale.nix
+          ./common/home-manager.nix
           ./misc/nerd-fonts.nix
 
           # users
@@ -62,7 +67,9 @@
           ./software/productivity.nix # email, slack, zoom etc.
           ./software/slop.nix # ai slop
           { my.llm.enable = true; my.llm.npu.enable = true; } # local qwen3-coder (iGPU) + NPU helper
-          ./software/terminals.nix
+          ./terminals/kitty.nix
+          ./terminals/ghostty.nix
+          ./terminals/foot.nix
           ./software/zen-browser.nix # browser
           ./software/zsh.nix # zsh + extensions
         ];
