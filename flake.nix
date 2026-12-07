@@ -61,6 +61,7 @@
           ./software/printing.nix
           ./software/productivity.nix # email, slack, zoom etc.
           ./software/slop.nix # ai slop
+          { my.llm.enable = true; my.llm.npu.enable = true; } # local qwen3-coder (iGPU) + NPU helper
           ./software/terminals.nix
           ./software/zen-browser.nix # browser
           ./software/zsh.nix # zsh + extensions
