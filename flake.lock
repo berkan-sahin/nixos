@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "dotfiles": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792484937,
+        "narHash": "sha256-JxK4zl8P//A9+VJ8/ofu5yuGtARYTtT40c67Z1a3tbA=",
+        "owner": "berkan-sahin",
+        "repo": "dotfiles",
+        "rev": "0c6683f94ff6e6584632de9f643be2393ce788aa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "berkan-sahin",
+        "repo": "dotfiles",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -59,6 +75,7 @@
     },
     "root": {
       "inputs": {
+        "dotfiles": "dotfiles",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
         "vrgb": "vrgb",

@@ -11,6 +11,10 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    dotfiles = {
+      url = "github:berkan-sahin/dotfiles";
+      flake = false;
+    };
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -62,10 +66,16 @@
           ./software/gaming.nix # steam
           ./software/gparted.nix
           ./software/latex.nix
+          ./software/doom.nix
           ./software/media.nix # multimedia
+          ./software/mpd.nix
+          ./software/neovim.nix
           ./software/printing.nix
           ./software/productivity.nix # email, slack, zoom etc.
+          ./software/scripts.nix
           ./software/slop.nix # ai slop
+          ./software/tmux.nix
+          ./software/zathura.nix
           { my.llm.enable = true; my.llm.npu.enable = true; } # local qwen3-coder (iGPU) + NPU helper
           ./terminals/kitty.nix
           ./terminals/ghostty.nix
@@ -86,6 +96,7 @@
           # shared base
           ./common/base.nix
           ./common/locale.nix
+          ./common/home-manager.nix
 
           # users
           ./users/bsahin.nix
@@ -101,7 +112,10 @@
 
           # software
           ./software/cli-tools.nix
+          ./software/neovim.nix
+          ./software/scripts.nix
           ./software/slop.nix # ai slop
+          ./software/tmux.nix
           ./software/zsh.nix
         ];
       };
