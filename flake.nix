@@ -80,6 +80,7 @@
           ./terminals/kitty.nix
           ./terminals/ghostty.nix
           ./terminals/foot.nix
+          ./software/virtualization.nix # KVM, QEMU, etc.
           ./software/zen-browser.nix # browser
           ./software/zsh.nix # zsh + extensions
 
