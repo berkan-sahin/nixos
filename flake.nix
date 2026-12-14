@@ -75,6 +75,7 @@
           ./software/scripts.nix
           ./software/slop.nix # ai slop
           ./software/tmux.nix
+          ./software/winbox.nix
           ./software/zathura.nix
           { my.llm.enable = true; my.llm.npu.enable = true; } # local qwen3-coder (iGPU) + NPU helper
           ./terminals/kitty.nix
