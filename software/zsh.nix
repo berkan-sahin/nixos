@@ -3,8 +3,14 @@
 { pkgs, ... }:
 
 {
-  programs.zsh.enable = true;
-
+  programs.zsh = {
+    enable = true;
+    shellAliases = {
+      renix = "nixos-rebuild switch --sudo --flake /home/bsahin/nixos";
+      renix-boot = "nixos-rebuild boot --sudo --flake /home/bsahin/nixos";
+      nixup = "cd /home/bsahin/nixos && nix flake update && nixos-rebuild switch --sudo --flake .; cd -"; 
+    };
+  };
   environment.systemPackages = with pkgs; [
     zsh
     zsh-autosuggestions

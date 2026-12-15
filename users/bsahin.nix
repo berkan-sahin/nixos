@@ -11,7 +11,6 @@
       thunderbird
       krita
       libreoffice
-      floorp-bin
     ];
   };
 }

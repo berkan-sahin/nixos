@@ -16,5 +16,8 @@
     kpat
     kblocks
     kshisen
-  ];
+
+    # oxygen related packages
+    oxygen oxygen-sounds
+  ] ++ [pkgs.qbittorrent];
 }

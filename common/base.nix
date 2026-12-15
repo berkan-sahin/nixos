@@ -15,6 +15,8 @@
     plugins = with pkgs; [ networkmanager-openvpn ];
   };
 
+  services.cloudflare-warp.enable = true;
+
   time.timeZone = "Europe/Istanbul";
   i18n.defaultLocale = "en_US.UTF-8";
 
