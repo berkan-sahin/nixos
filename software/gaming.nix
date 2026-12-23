@@ -6,6 +6,16 @@
     remotePlay.openFirewall = true;
     extraCompatPackages = with pkgs; [ proton-ge-bin ];
   };
+
+  # Sunshine: game streaming host for Moonlight clients
+  services.sunshine = {
+    enable = true;
+    autoStart = true;
+    capSysAdmin = true; # needed for KMS capture under Wayland
+    openFirewall = true;
+    settings.sunshine_name = "navi";
+  };
+
   environment.systemPackages = with pkgs; [ protonup-qt ns-usbloader ];
   services.udev.packages = with pkgs; [ ns-usbloader ];
   networking.firewall.allowedTCPPorts = [ 6018 ]; # ns-usbloader network install
@@ -17,21 +27,13 @@
     SUBSYSTEMS=="usb", ATTRS{manufacturer}=="NVIDIA Corp.", ATTRS{product}=="APX", GROUP="nintendo_switch", MODE="0660"
   '';
 
+  # Prebuilt binaries. nix-ld's base set (libstdc++, zlib, openssl, bzip2,
+  # systemd/udev, ...) is always merged in, so only extras are listed here.
   programs.nix-ld = {
     enable = true;
     libraries = with pkgs; [
-      # the one from your error
-      fontconfig.lib
-      freetype
-      expat
-
-      # .NET runtime basics
-      stdenv.cc.cc.lib   # libstdc++
-      zlib
-      icu
-      openssl
-
-      # Avalonia on X11
+      # OmniRCM (.NET + Avalonia/Skia, X11); built with invariant globalization so no ICU
+      fontconfig
       libX11
       libICE
       libSM
@@ -40,39 +42,25 @@
       libXrandr
       libXext
       libGL
+      libusb1 # dlopened for RCM
 
-      # OmniRCM loads libusb-1.0.so at runtime
-      libusb1
-
-      # NSWTL Client (bundled PySide6/Qt6)
+      # NSWTL Client (bundled PySide6/Qt6 incl. WebEngine + Multimedia)
+      freetype
       glib
+      dbus
+      krb5
+      brotli
       libxkbcommon
-      dbus.lib
       libdrm
       libgbm
+      wayland
       libpulseaudio
       alsa-lib
-      krb5
-      brotli.lib
-      udev
       nss
       nspr
-      cups.lib
-      gtk3
-      pango
-      cairo
-      gdk-pixbuf
-      atk
-      harfbuzz
-      bzip2
-      wayland
       libxcb
-      libxcb-util
-      libxcb-wm
+      libxcb-wm # icccm
       libxcb-keysyms
-      libxcb-render-util
-      libxcb-image
-      libxcb-cursor
       libXfixes
       libXdamage
       libXcomposite

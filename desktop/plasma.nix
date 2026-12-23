@@ -16,6 +16,7 @@
     kpat
     kblocks
     kshisen
+    kio kio-fuse kio-extras
 
     # oxygen related packages
     oxygen oxygen-sounds

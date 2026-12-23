@@ -11,6 +11,10 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    toolbx = {
+      url = "github:containers/toolbox/0.4";
+      flake = false;
+    };
     dotfiles = {
       url = "github:berkan-sahin/dotfiles";
       flake = false;
@@ -40,6 +44,7 @@
           ./hosts/navi/bluetooth.nix
           ./hosts/navi/howdy.nix
           ./hosts/navi/vrgb.nix
+          ./hosts/navi/copilot-key.nix
 
           # shared base
           ./common/base.nix
@@ -51,6 +56,7 @@
           ./users/bsahin.nix
 
           # desktop environment
+          ./desktop/ime.nix # input method settings
           ./desktop/plasma.nix
 
           # services
@@ -82,6 +88,7 @@
           ./terminals/ghostty.nix
           ./terminals/foot.nix
           ./software/virtualization.nix # KVM, QEMU, etc.
+          ./software/toolbx.nix # podman + toolbx from upstream
           ./software/zen-browser.nix # browser
           ./software/zsh.nix # zsh + extensions
 

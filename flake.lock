@@ -78,8 +78,26 @@
         "dotfiles": "dotfiles",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
+        "toolbx": "toolbx",
         "vrgb": "vrgb",
         "zen-browser": "zen-browser"
+      }
+    },
+    "toolbx": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795125347,
+        "narHash": "sha256-qUsmytbKY1vUzJvQ9lm148jU1ZvDCXcFHwNPkZ/Ri7k=",
+        "owner": "containers",
+        "repo": "toolbox",
+        "rev": "c22711b584913dc850a7a5f75fd598c85075b148",
+        "type": "github"
+      },
+      "original": {
+        "owner": "containers",
+        "ref": "0.4",
+        "repo": "toolbox",
+        "type": "github"
       }
     },
     "vrgb": {
