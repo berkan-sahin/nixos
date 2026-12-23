@@ -1,5 +1,5 @@
 # Command-line tools, no GUI required
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   environment.systemPackages = with pkgs; [
@@ -10,7 +10,7 @@
     zip unzip rar
     btop
     stow eza fastfetch
-    git gh git-credential-manager
+    gh git-credential-manager
     gcc clang
     emacs-nox ripgrep fd coreutils
 
@@ -18,4 +18,14 @@
     kitty.terminfo
     ghostty.terminfo
   ];
+
+  # system-wide /etc/gitconfig: use Git Credential Manager as the credential helper
+  programs.git = {
+    enable = true;
+    config.credential = {
+      helper = "${pkgs.git-credential-manager}/bin/git-credential-manager";
+      # keyring (KWallet via Secret Service) on desktops, in-memory cache on headless hosts
+      credentialStore = if config.services.graphical-desktop.enable then "secretservice" else "cache";
+    };
+  };
 }
