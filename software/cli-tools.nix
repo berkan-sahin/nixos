@@ -10,7 +10,7 @@
     zip unzip rar
     btop
     stow eza fastfetch
-    git gh
+    git gh git-credential-manager
     gcc clang
     emacs-nox ripgrep fd coreutils
 
