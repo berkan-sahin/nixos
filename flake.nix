@@ -46,6 +46,9 @@
           ./hosts/navi/vrgb.nix
           ./hosts/navi/copilot-key.nix
 
+          # peripheral hardware (could be used by multiple hosts)
+          ./hardware/drawing-tablet.nix
+
           # shared base
           ./common/base.nix
           ./common/locale.nix
@@ -67,6 +70,7 @@
           # software
           ./software/audio.nix
           ./software/cli-tools.nix
+          ./software/creative.nix
           ./software/editors.nix # VSCode, emacs
           ./software/flatpak.nix
           ./software/gaming.nix # steam

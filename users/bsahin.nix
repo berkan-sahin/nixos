@@ -9,7 +9,6 @@
     packages = with pkgs; [
       kdePackages.kate
       thunderbird
-      krita
       libreoffice
     ];
   };
